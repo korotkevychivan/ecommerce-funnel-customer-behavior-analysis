@@ -185,17 +185,17 @@ The project includes an interactive dashboard with six views covering the main a
 
 ### Dashboard Preview
 
-![Dashboard Page 1](documentation/page_1.png)
+![Dashboard Page 1](dashboard/page_1.png)
 
-![Dashboard Page 2](documentation/page_2.png)
+![Dashboard Page 2](dashboard/page_2.png)
 
-![Dashboard Page 3](documentation/page_3.png)
+![Dashboard Page 3](dashboard/page_3.png)
 
-![Dashboard Page 4](documentation/page_4.png)
+![Dashboard Page 4](dashboard/page_4.png)
 
-![Dashboard Page 5](<documentation/page_5(1).png>)
+![Dashboard Page 5](<dashboard/page_5(1).png>)
 
-![Dashboard Page 5](<documentation/page_5(2).png>)
+![Dashboard Page 5](<dashboard/page_5(2).png>)
 
 ### Interactive Version
 
