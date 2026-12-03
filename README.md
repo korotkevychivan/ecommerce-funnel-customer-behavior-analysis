@@ -197,17 +197,18 @@ The project includes an interactive dashboard with six views covering the main a
 
 ![Dashboard Page 5](<dashboard/page_5(2).png>)
 
-### Interactive Version
+### Live Interactive Dashboard
 
-[Open the Interactive Dashboard](https://korotkevychivan.github.io/ecommerce-funnel-customer-behavior-analysis/dashboard/ecommerce_dashboard_fixed.html#overview)
+The dashboard is publicly available through GitHub Pages and can be accessed directly in a web browser.
 
-The dashboard is provided as a standalone HTML file and can be opened locally in a web browser.
+**[Open the Interactive Dashboard](https://korotkevychivan.github.io/ecommerce-funnel-customer-behavior-analysis/dashboard/ecommerce_dashboard_fixed.html#overview)**
+
+The dashboard is built as a standalone HTML application and includes interactive visualizations of the project's key analytical results.
 
 ---
 
 ## Repository Structure
 
-```text
 ecommerce-funnel-customer-behavior-analysis/
 │
 ├── README.md
@@ -232,13 +233,18 @@ ecommerce-funnel-customer-behavior-analysis/
 │   └── price_analysis.csv
 │
 ├── dashboard/
-│   └── ecommerce_dashboard_fixed.html
+│   ├── ecommerce_dashboard_fixed.html
+│   ├── page_1.png
+│   ├── page_2.png
+│   ├── page_3.png
+│   ├── page_4.png
+│   ├── page_5(1).png
+│   └── page_5(2).png
 │
 └── docs/
     ├── data_dictionary.md
     ├── methodology.md
     └── key_findings.md
-```
 
 ---
 
