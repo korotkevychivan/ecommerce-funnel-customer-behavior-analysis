@@ -10,13 +10,13 @@ The goal is to identify where users drop off during the purchase journey, unders
 
 ## Project Overview
 
-| | |
+| Property | Details |
 |---|---|
 | **Project** | E-commerce Funnel & Customer Behavior Analysis |
 | **Domain** | E-commerce / Product Analytics |
 | **Database** | PostgreSQL |
 | **Languages** | SQL, HTML, CSS, JavaScript |
-| **Dashboard** | Interactive HTML dashboard |
+| **Dashboard** | Interactive HTML dashboard (GitHub Pages) |
 | **Dataset period** | October 2019 – February 2020 |
 
 ### Dataset at a glance
