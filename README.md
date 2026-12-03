@@ -1,3 +1,4 @@
+![Project Banner](project_banner.png)
 # E-commerce Funnel & Customer Behavior Analysis
 
 **An end-to-end e-commerce analytics project using PostgreSQL and an interactive HTML dashboard.**
