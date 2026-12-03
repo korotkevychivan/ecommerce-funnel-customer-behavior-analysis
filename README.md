@@ -199,7 +199,7 @@ The project includes an interactive dashboard with six views covering the main a
 
 ### Interactive Version
 
-[Open the Interactive HTML Dashboard](dashboard/ecommerce_dashboard_fixed.html#overview)
+[Open the Interactive Dashboard](https://korotkevychivan.github.io/ecommerce-funnel-customer-behavior-analysis/dashboard/ecommerce_dashboard_fixed.html#overview)
 
 The dashboard is provided as a standalone HTML file and can be opened locally in a web browser.
 
