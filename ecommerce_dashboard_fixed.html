@@ -1,0 +1,133 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>E-commerce Analytics Dashboard | Funnel & Customer Behavior</title><style>
+:root{--navy:#14284b;--blue:#2f5fa8;--lb:#8fb0dc;--bg:#f4f6fa;--card:#fff;--bd:#e1e6ef;--tx:#1d2433;--mu:#6b7589;--teal:#1f9d8f;--amb:#e0a030;--red:#d4574e}
+*{box-sizing:border-box}body{margin:0;font:14px/1.5 -apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--tx)}
+header{background:var(--navy);color:#fff;padding:16px 32px 0}header h1{margin:0;font-size:20px}header p{margin:2px 0 12px;color:#aebbd6;font-size:12px}
+nav{display:flex;gap:4px;flex-wrap:wrap}nav button{background:none;border:0;color:#aebbd6;padding:10px 16px;font:600 13px inherit;font-family:inherit;cursor:pointer;border-bottom:3px solid transparent}
+nav button.on{color:#fff;border-color:var(--amb)}nav button:hover{color:#fff}
+main{max-width:1280px;margin:0 auto;padding:24px 32px 48px}.pg{display:none}.pg.on{display:block}
+h2{font-size:18px;margin:0 0 16px;color:var(--navy)}h3{font-size:14px;margin:0 0 12px;color:var(--navy)}
+.grid{display:grid;gap:16px;margin-bottom:16px}.g5{grid-template-columns:repeat(5,1fr)}.g4{grid-template-columns:repeat(4,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:1fr 1fr}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:18px}
+.kpi .l{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--mu);font-weight:600}.kpi .v{font-size:26px;font-weight:700;color:var(--navy);margin:4px 0 2px}.kpi .s{font-size:12px;color:var(--mu)}
+ul.ins{margin:0;padding-left:18px}ul.ins li{margin-bottom:6px}
+.note{background:#fff8e8;border:1px solid #f0dca8;border-radius:8px;padding:10px 14px;font-size:12.5px;color:#5c4a14;margin-bottom:16px}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:8px 10px;text-align:right;border-bottom:1px solid var(--bd)}th:first-child,td:first-child{text-align:left}
+th{color:var(--mu);font-size:11px;text-transform:uppercase;letter-spacing:.04em;cursor:pointer;user-select:none;white-space:nowrap}th.sort{color:var(--navy)}tr:hover td{background:#f7f9fd}
+.tools{display:flex;gap:10px;margin-bottom:10px;align-items:center}input,select{padding:6px 10px;border:1px solid var(--bd);border-radius:6px;font:inherit}
+#tip{position:fixed;pointer-events:none;background:var(--navy);color:#fff;padding:6px 10px;border-radius:6px;font-size:12px;display:none;z-index:9;white-space:pre-line}
+svg text{font-family:inherit;fill:var(--mu);font-size:11px}.leg{display:flex;gap:14px;font-size:12px;color:var(--mu);margin-top:6px}.leg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px}
+@media(max-width:1000px){.g5,.g4{grid-template-columns:repeat(2,1fr)}.g3,.g2{grid-template-columns:1fr}main{padding:16px}}
+</style></head><body>
+<header><h1>E-commerce Analytics Dashboard</h1><p>Cosmetics e-commerce · customer behavior, conversion funnel, cart, brand and price analysis</p>
+<nav id="nav"></nav></header><main id="main"></main><div id="tip"></div>
+<script>
+const D={"funnel": [{"stage": "VIEW", "users": 1597754, "conversion_from_previous": 100.0}, {"stage": "CART", "users": 319889, "conversion_from_previous": 20.02}, {"stage": "PURCHASE", "users": 78313, "conversion_from_previous": 24.48}], "nvr": [{"user_segment": "New", "stage": "VIEW", "users": 1571830}, {"user_segment": "New", "stage": "CART", "users": 221111}, {"user_segment": "New", "stage": "PURCHASE", "users": 30741}, {"user_segment": "Returning", "stage": "VIEW", "users": 541412}, {"user_segment": "Returning", "stage": "CART", "users": 152102}, {"user_segment": "Returning", "stage": "PURCHASE", "users": 51106}], "cart": [{"user_group": "Removed and purchased", "users": 87790, "share_pct": 5.36}, {"user_group": "Removed, no purchase", "users": 95442, "share_pct": 5.82}, {"user_group": "No removal, purchased", "users": 22728, "share_pct": 1.39}, {"user_group": "No removal, no purchase", "users": 1433398, "share_pct": 87.44}], "brand": [{"brand": "runail", "view_sessions": 371273, "cart_sessions": 57080, "purchase_sessions": 8808, "view_to_cart_pct": 15.37, "view_to_purchase_pct": 2.37}, {"brand": "irisk", "view_sessions": 269863, "cart_sessions": 39407, "purchase_sessions": 6089, "view_to_cart_pct": 14.6, "view_to_purchase_pct": 2.26}, {"brand": "grattol", "view_sessions": 222048, "cart_sessions": 31169, "purchase_sessions": 4175, "view_to_cart_pct": 14.04, "view_to_purchase_pct": 1.88}, {"brand": "masura", "view_sessions": 178154, "cart_sessions": 25371, "purchase_sessions": 2947, "view_to_cart_pct": 14.24, "view_to_purchase_pct": 1.65}, {"brand": "estel", "view_sessions": 143830, "cart_sessions": 16698, "purchase_sessions": 2947, "view_to_cart_pct": 11.61, "view_to_purchase_pct": 2.05}, {"brand": "kapous", "view_sessions": 143797, "cart_sessions": 12179, "purchase_sessions": 2024, "view_to_cart_pct": 8.47, "view_to_purchase_pct": 1.41}, {"brand": "jessnail", "view_sessions": 121583, "cart_sessions": 8960, "purchase_sessions": 1398, "view_to_cart_pct": 7.37, "view_to_purchase_pct": 1.15}, {"brand": "ingarden", "view_sessions": 102251, "cart_sessions": 16938, "purchase_sessions": 2379, "view_to_cart_pct": 16.57, "view_to_purchase_pct": 2.33}, {"brand": "concept", "view_sessions": 92642, "cart_sessions": 9594, "purchase_sessions": 1707, "view_to_cart_pct": 10.36, "view_to_purchase_pct": 1.84}, {"brand": "bpw.style", "view_sessions": 82976, "cart_sessions": 14514, "purchase_sessions": 1934, "view_to_cart_pct": 17.49, "view_to_purchase_pct": 2.33}, {"brand": "uno", "view_sessions": 81628, "cart_sessions": 9772, "purchase_sessions": 1542, "view_to_cart_pct": 11.97, "view_to_purchase_pct": 1.89}, {"brand": "italwax", "view_sessions": 73983, "cart_sessions": 9322, "purchase_sessions": 1970, "view_to_cart_pct": 12.6, "view_to_purchase_pct": 2.66}, {"brand": "cnd", "view_sessions": 64835, "cart_sessions": 6181, "purchase_sessions": 1062, "view_to_cart_pct": 9.53, "view_to_purchase_pct": 1.64}, {"brand": "bluesky", "view_sessions": 52756, "cart_sessions": 7299, "purchase_sessions": 933, "view_to_cart_pct": 13.84, "view_to_purchase_pct": 1.77}, {"brand": "domix", "view_sessions": 51056, "cart_sessions": 8099, "purchase_sessions": 1519, "view_to_cart_pct": 15.86, "view_to_purchase_pct": 2.98}, {"brand": "freedecor", "view_sessions": 50047, "cart_sessions": 8042, "purchase_sessions": 935, "view_to_cart_pct": 16.07, "view_to_purchase_pct": 1.87}, {"brand": "milv", "view_sessions": 43968, "cart_sessions": 6428, "purchase_sessions": 936, "view_to_cart_pct": 14.62, "view_to_purchase_pct": 2.13}, {"brand": "pole", "view_sessions": 41551, "cart_sessions": 7310, "purchase_sessions": 886, "view_to_cart_pct": 17.59, "view_to_purchase_pct": 2.13}, {"brand": "oniq", "view_sessions": 37001, "cart_sessions": 4826, "purchase_sessions": 542, "view_to_cart_pct": 13.04, "view_to_purchase_pct": 1.46}, {"brand": "haruyama", "view_sessions": 36840, "cart_sessions": 5641, "purchase_sessions": 670, "view_to_cart_pct": 15.31, "view_to_purchase_pct": 1.82}], "price": [{"price_segment": 1, "products": 13476, "min_price": 0.08, "max_price": 2.7, "views": 2199144, "cart": 2359100, "purchases": 562147, "view_to_cart_pct": 107.27, "cart_to_purchase_pct": 23.83}, {"price_segment": 2, "products": 13476, "min_price": 2.7, "max_price": 4.78, "views": 2341331, "cart": 1440986, "purchases": 315596, "view_to_cart_pct": 61.55, "cart_to_purchase_pct": 21.9}, {"price_segment": 3, "products": 13476, "min_price": 4.79, "max_price": 8.41, "views": 2173884, "cart": 1075031, "purchases": 236653, "view_to_cart_pct": 49.45, "cart_to_purchase_pct": 22.01}, {"price_segment": 4, "products": 13476, "min_price": 8.43, "max_price": 327.78, "views": 2941278, "cart": 777047, "purchases": 171587, "view_to_cart_pct": 26.42, "cart_to_purchase_pct": 22.08}]};
+const N=x=>Math.round(x).toLocaleString('en-US'),P=x=>x.toFixed(2)+'%',R=(a,b)=>a/b*100;
+const C={navy:'#14284b',blue:'#2f5fa8',lb:'#8fb0dc',teal:'#1f9d8f',amb:'#e0a030',red:'#d4574e'};
+const $=s=>document.querySelector(s),tip=$('#tip');
+function tipOn(el,t){el.addEventListener('mousemove',e=>{tip.style.display='block';tip.textContent=t;tip.style.left=Math.min(e.clientX+14,innerWidth-220)+'px';tip.style.top=e.clientY+14+'px'});el.addEventListener('mouseleave',()=>tip.style.display='none')}
+function svg(id,h,draw){const el=document.getElementById(id);const w=Math.max(el.clientWidth,300);el.innerHTML='';const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox',`0 0 ${w} ${h}`);s.setAttribute('width',w);s.setAttribute('height',h);el.appendChild(s);draw(s,w,h)}
+function add(s,t,a,txt){const e=document.createElementNS('http://www.w3.org/2000/svg',t);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;s.appendChild(e);return e}
+const nice=m=>{const p=Math.pow(10,Math.floor(Math.log10(m)));return Math.ceil(m/p*2)/2*p>=m?Math.ceil(m/p*2)/2*p:Math.ceil(m/p)*p};
+function funnel(id,rows){svg(id,rows.length*74+10,(s,w)=>{const mx=rows[0].users,lw=80,bw=w-lw-10;rows.forEach((r,i)=>{const y=i*74+6,wd=Math.max(bw*r.users/mx,3);
+add(s,'text',{x:0,y:y+28,'font-weight':600,fill:C.navy,style:'font-size:13px'},r.stage);
+const b=add(s,'rect',{x:lw,y,width:wd,height:44,rx:4,fill:[C.navy,C.blue,C.teal][i]});
+add(s,'text',{x:lw+10,y:y+27,style:'fill:#fff;font-size:13px;font-weight:600'},N(r.users));
+if(i>0)add(s,'text',{x:lw,y:y-4+0,style:'font-size:11px'},'');
+if(i>0)add(s,'text',{x:lw+wd+8,y:y+20,style:'font-size:12px'},P(R(r.users,rows[i-1].users))+' of '+rows[i-1].stage);
+if(i>0)add(s,'text',{x:lw+wd+8,y:y+35,style:'font-size:11px'},P(R(r.users,mx))+' of VIEW');
+tipOn(b,`${r.stage}\nUsers: ${N(r.users)}\nShare of VIEW: ${P(R(r.users,mx))}`)})})}
+function bars(id,cats,series,o={}){const h=o.h||300;svg(id,h,(s,w,h)=>{const m={l:76,r:10,t:10,b:o.rot?70:34},iw=w-m.l-m.r,ih=h-m.t-m.b,mx=nice(Math.max(...series.flatMap(x=>x.v))),f=o.f||N;
+for(let i=0;i<=4;i++){const y=m.t+ih-ih*i/4;add(s,'line',{x1:m.l,x2:w-m.r,y1:y,y2:y,stroke:'#e8ecf3'});add(s,'text',{x:m.l-6,y:y+4,'text-anchor':'end'},f(mx*i/4))}
+const gw=iw/cats.length,bw=Math.min(gw*.7/series.length,46);cats.forEach((c,i)=>{const x0=m.l+gw*i+(gw-bw*series.length)/2;
+series.forEach((se,j)=>{const v=se.v[i],bh=ih*v/mx,r=add(s,'rect',{x:x0+bw*j,y:m.t+ih-bh,width:bw-2,height:bh,rx:2,fill:se.c||C.blue});tipOn(r,`${c}\n${se.n}: ${f(v)}`)});
+const tx=m.l+gw*(i+.5),t=add(s,'text',{x:tx,y:h-m.b+16,'text-anchor':o.rot?'end':'middle',transform:o.rot?`rotate(-40 ${tx} ${h-m.b+16})`:''},c)})})}
+function hbars(id,items,f){const rh=30;svg(id,items.length*rh+10,(s,w)=>{const lw=90,mx=Math.max(...items.map(x=>x.v));items.forEach((it,i)=>{const y=i*rh+4,bw=(w-lw-90)*it.v/mx;
+add(s,'text',{x:lw-8,y:y+16,'text-anchor':'end',style:'fill:#1d2433;font-size:12px'},it.l);const r=add(s,'rect',{x:lw,y,width:bw,height:22,rx:3,fill:C.blue});
+add(s,'text',{x:lw+bw+6,y:y+16,style:'font-size:12px'},f(it.v));tipOn(r,it.l+'\n'+(it.t||f(it.v)))})})}
+function donut(id,items){svg(id,300,(s,w)=>{const cx=w/2,cy=150,R0=110,r0=68,tot=items.reduce((a,b)=>a+b.v,0);let a=-Math.PI/2;items.forEach(it=>{const d=2*Math.PI*it.v/tot,a2=a+d,p=(r,t)=>[cx+r*Math.cos(t),cy+r*Math.sin(t)],big=d>Math.PI?1:0;
+const[x1,y1]=p(R0,a),[x2,y2]=p(R0,a2),[x3,y3]=p(r0,a2),[x4,y4]=p(r0,a);const e=add(s,'path',{d:`M${x1} ${y1}A${R0} ${R0} 0 ${big} 1 ${x2} ${y2}L${x3} ${y3}A${r0} ${r0} 0 ${big} 0 ${x4} ${y4}Z`,fill:it.c,stroke:'#fff','stroke-width':2});
+tipOn(e,`${it.l}\nUsers: ${N(it.v)}\nShare: ${P(R(it.v,tot))}`);a=a2});
+add(s,'text',{x:cx,y:cy-2,'text-anchor':'middle',style:'font-size:22px;font-weight:700;fill:#14284b'},N(tot));add(s,'text',{x:cx,y:cy+16,'text-anchor':'middle'},'Cart Analysis users')})}
+function table(id,cols,rows,init,filt){let key=init,dir=init==cols[0].k?1:-1,q='';const el=$('#'+id);
+function draw(){const rs=rows.filter(r=>!q||String(r[cols[0].k]).toLowerCase().includes(q)).sort((a,b)=>(a[key]>b[key]?1:-1)*dir);
+el.innerHTML=(filt?`<div class="tools"><input placeholder="Filter by ${cols[0].t.toLowerCase()}…" value="${q}" id="${id}q"></div>`:'')+'<table><thead><tr>'+cols.map(c=>`<th data-k="${c.k}" class="${c.k==key?'sort':''}">${c.t}${c.k==key?(dir<0?' ▼':' ▲'):''}</th>`).join('')+'</tr></thead><tbody>'+rs.map(r=>'<tr>'+cols.map(c=>`<td>${c.f?c.f(r[c.k]):r[c.k]}</td>`).join('')+'</tr>').join('')+'</tbody></table>';
+el.querySelectorAll('th').forEach(t=>t.onclick=()=>{const k=t.dataset.k;dir=k==key?-dir:(k==cols[0].k?1:-1);key=k;draw()});
+if(filt){const i=$('#'+id+'q');i.oninput=()=>{q=i.value.toLowerCase();draw();const n=$('#'+id+'q');n.focus();n.setSelectionRange(q.length,q.length)}}}draw()}
+const kpi=(l,v,s)=>`<div class="card kpi"><div class="l">${l}</div><div class="v">${v}</div><div class="s">${s}</div></div>`;
+// data prep
+const F=D.funnel,fv=F[0].users,fc=F[1].users,fp=F[2].users;
+const seg={};D.nvr.forEach(r=>(seg[r.user_segment]=seg[r.user_segment]||{})[r.stage]=r.users);
+const cartTot=D.cart.reduce((a,b)=>a+b.users,0),cg=n=>D.cart.find(x=>x.user_group==n).users;
+const rem=cg('Removed and purchased')+cg('Removed, no purchase'),nrem=cartTot-rem;
+const pr=D.price.map(r=>({...r,seg:'S'+r.price_segment}));
+const B=D.brand.slice().sort((a,b)=>b.view_sessions-a.view_sessions);
+const pages={
+overview:()=>`<h2>Executive Overview</h2><div class="grid g4">
+${kpi('Cart Analysis Users',N(cartTot),'Users classified in cart_analysis')}${kpi('Funnel View Users',N(fv),'Users at VIEW stage')}${kpi('Funnel Purchase Users',N(fp),'Users at PURCHASE stage')}${kpi('Overall Conversion Rate',P(R(fp,fv)),'VIEW → PURCHASE (users)')}</div>
+<div class="card" style="margin-bottom:16px"><h3>Conversion Funnel: VIEW → CART → PURCHASE (unique users)</h3><div id="f0"></div></div>
+<div class="grid g2"><div class="card"><h3>Key Insights</h3><ul class="ins">
+<li>Only ${P(R(fp,fv))} of users who viewed products went on to purchase (${N(fp)} of ${N(fv)}).</li>
+<li>The largest drop occurs at VIEW → CART: ${P(R(fc,fv))} of viewers add to cart, so ${P(100-R(fc,fv))} leave before the cart.</li>
+<li>Once in the cart, ${P(R(fp,fc))} of users purchase — roughly one in four cart users completes the funnel.</li>
+<li>Returning users convert far better than new users (see Customer Behavior).</li></ul></div>
+<div class="card"><h3>Data Notes</h3><ul class="ins" style="font-size:12.5px;color:#6b7589">
+<li>Total Sessions is not available in the source CSVs, so it is not shown.</li>
+<li>Cart Analysis Users (${N(cartTot)}) and Funnel View Users (${N(fv)}) come from different SQL analyses and have different inclusion rules. Do not treat the difference (${N(cartTot-fv)}) as a funnel loss or assume the populations are identical.</li>
+<li>Funnel metrics are user-level and require VIEW → CART → PURCHASE in the same session; brand metrics are session-level and price metrics are event counts.</li>
+<li>Price segments are based on product-level price quartiles. Displayed minimum/maximum prices are rounded and may appear to touch or leave small gaps.</li></ul></div></div>
+<div class="card"><h3>What the analysis suggests</h3><ul class="ins">
+<li><b>Investigate the first funnel step:</b> the largest measured loss is between VIEW and CART (79.98%). Product-page clarity, pricing, availability and delivery information are reasonable areas to investigate; this dataset does not identify the cause.</li>
+<li><b>Study returning-user behavior:</b> Returning sessions show a substantially higher view-to-purchase rate than New sessions. Consider testing onboarding, reminders or other retention initiatives rather than assuming the difference is causal.</li>
+<li><b>Review price positioning:</b> higher-priced product segments have lower cart-events-per-view ratios, while cart-to-purchase ratios are relatively similar. This is an association, not proof that price alone explains the difference.</li>
+</ul></div>`,
+behavior:()=>`<h2>Customer Behavior: New vs Returning Users</h2>
+<div class="note"><b>How to read this comparison:</b> New/Returning classification is made at the session level: a user's first observed session is New and their later sessions are Returning. The same person can therefore contribute to both segments across different sessions. Segment totals are not mutually exclusive and must not be added together or compared with the overall user-level funnel as if they were the same population.</div>
+<div class="grid g2">${['New','Returning'].map((k,i)=>`<div class="card"><h3>${k} Users Funnel</h3><div id="s${i}"></div>
+<div class="grid g3" style="margin:14px 0 0">${kpi('VIEW → CART',P(R(seg[k].CART,seg[k].VIEW)),'')}${kpi('CART → PURCHASE',P(R(seg[k].PURCHASE,seg[k].CART)),'')}${kpi('VIEW → PURCHASE',P(R(seg[k].PURCHASE,seg[k].VIEW)),'')}</div></div>`).join('')}</div>
+<div class="card"><h3>Insight</h3><ul class="ins"><li>Returning users convert ${P(R(seg.Returning.PURCHASE,seg.Returning.VIEW))} from view to purchase versus ${P(R(seg.New.PURCHASE,seg.New.VIEW))} for new users — about ${(R(seg.Returning.PURCHASE,seg.Returning.VIEW)/R(seg.New.PURCHASE,seg.New.VIEW)).toFixed(1)}× higher.</li>
+<li>The gap exists at both steps: VIEW → CART is ${P(R(seg.Returning.CART,seg.Returning.VIEW))} vs ${P(R(seg.New.CART,seg.New.VIEW))}, and CART → PURCHASE is ${P(R(seg.Returning.PURCHASE,seg.Returning.CART))} vs ${P(R(seg.New.PURCHASE,seg.New.CART))}.</li>
+<li>New users form the larger audience at VIEW but drop off most sharply before the cart.</li></ul></div>`,
+cart:()=>`<h2>Cart Analysis</h2><div class="grid g4">${D.cart.map(r=>kpi(r.user_group,P(r.share_pct),N(r.users)+' users')).join('')}</div>
+<div class="grid g2"><div class="card"><h3>User Distribution by Cart Behavior</h3><div id="cd"></div></div><div class="card"><h3>Users by Group</h3><div id="cb"></div></div></div>
+<div class="grid g2"><div class="card"><h3>Observations</h3><ul class="ins"><li>${P(R(rem,cartTot))} of users (${N(rem)}) removed at least one item from the cart.</li>
+<li>Among users who removed items, ${P(R(cg('Removed and purchased'),rem))} purchased; among users with no removal, ${P(R(cg('No removal, purchased'),nrem))} purchased.</li>
+<li>${P(R(cg('No removal, no purchase'),cartTot))} of users show neither behavior.</li></ul></div>
+<div class="note" style="margin:0">Removing an item from the cart and purchasing are observed behavioral characteristics. These figures describe co-occurrence only and do not establish a causal relationship.</div></div>`,
+brand:()=>`<h2>Brand Performance</h2><div class="note">Session-level analysis: figures count sessions in which a brand's products were viewed, carted or purchased. They are not conversion rates of individual products or users.</div>
+<div class="grid g2"><div class="card"><h3>Top 10 Brands by View Sessions</h3><div id="b1"></div></div><div class="card"><h3>View-to-Purchase Conversion by Brand (Top 10 by Views)</h3><div id="b2"></div></div></div>
+<div class="card"><h3>All Brands (${B.length})</h3><div id="bt"></div></div>`,
+price:()=>`<h2>Price Analysis</h2><div class="note">Views, cart events and purchases are event counts, not unique users or a sequential funnel. They are shown in separate charts because their scales differ substantially. View-to-Cart Ratio is cart events divided by views and is not a sequential conversion: cart events can exceed views (S1 does). Product price is the maximum observed price for that product across the dataset, not necessarily its price at the time of each event. Segment boundaries are rounded to cents for display.</div>
+<div class="grid g3"><div class="card"><h3>Views by Price Segment</h3><div id="p1"></div></div><div class="card"><h3>Cart Events by Price Segment</h3><div id="pCart"></div></div><div class="card"><h3>Purchases by Price Segment</h3><div id="pPurch"></div></div></div>
+<div class="card"><h3>Cart-to-Purchase Ratio by Price Segment</h3><div id="p2"></div></div>
+<div class="card"><h3>Price Segment Details</h3><div id="pt"></div></div>
+<div class="card" style="margin-top:16px"><h3>Observations</h3><ul class="ins"><li>The cheapest segment (S1) has the most cart events (${N(pr[0].cart)}) and purchases (${N(pr[0].purchases)}), while the most expensive (S4) has the most views (${N(pr[3].views)}) but the fewest purchases (${N(pr[3].purchases)}).</li>
+<li>Cart events per view fall steadily from ${P(pr[0].view_to_cart_pct)} (S1) to ${P(pr[3].view_to_cart_pct)} (S4).</li>
+<li>Cart-to-Purchase Ratio is similar across segments (${P(Math.min(...pr.map(x=>x.cart_to_purchase_pct)))} to ${P(Math.max(...pr.map(x=>x.cart_to_purchase_pct)))}), so differences between segments are mostly upstream of the cart.</li></ul></div>`};
+const draws={
+overview:()=>funnel('f0',F),
+behavior:()=>['New','Returning'].forEach((k,i)=>funnel('s'+i,['VIEW','CART','PURCHASE'].map(s=>({stage:s,users:seg[k][s]})))),
+cart:()=>{const cl=[C.teal,C.amb,C.blue,C.lb];donut('cd',D.cart.map((r,i)=>({l:r.user_group,v:r.users,c:cl[i]})));
+svg('cb',300,(s,w,h)=>{const mx=Math.max(...D.cart.map(r=>r.users))*1.12,m={l:50,t:10,b:60,r:10},ih=h-m.t-m.b,gw=(w-m.l-m.r)/4;
+for(let i=0;i<=4;i++){const y=m.t+ih-ih*i/4;add(s,'line',{x1:m.l,x2:w-m.r,y1:y,y2:y,stroke:'#e8ecf3'});add(s,'text',{x:m.l-6,y:y+4,'text-anchor':'end'},(mx*i/4/1000).toFixed(0)+'k')}
+D.cart.forEach((r,i)=>{const bh=ih*r.users/mx,x=m.l+gw*i+gw*.15,e=add(s,'rect',{x,y:m.t+ih-bh,width:gw*.7,height:bh,rx:3,fill:cl[i]});tipOn(e,`${r.user_group}\nUsers: ${N(r.users)}\nShare: ${P(r.share_pct)}`);
+add(s,'text',{x:x+gw*.35,y:m.t+ih-bh-5,'text-anchor':'middle',style:'fill:#1d2433'},N(r.users));
+r.user_group.split(', ').join(',|').split(' and ').join(' and|').split('|').slice(0,2).forEach((t,j)=>add(s,'text',{x:x+gw*.35,y:h-m.b+16+j*13,'text-anchor':'middle'},t))})})},
+brand:()=>{const t=B.slice(0,10);hbars('b1',t.map(b=>({l:b.brand,v:b.view_sessions,t:`View sessions: ${N(b.view_sessions)}\nCart sessions: ${N(b.cart_sessions)}\nPurchase sessions: ${N(b.purchase_sessions)}`})),N);
+bars('b2',t.map(b=>b.brand),[{n:'View-to-Purchase',v:t.map(b=>b.view_to_purchase_pct),c:C.teal}],{f:x=>x.toFixed(2)+'%',rot:1,h:330});
+table('bt',[{k:'brand',t:'Brand'},{k:'view_sessions',t:'View Sessions',f:N},{k:'cart_sessions',t:'Cart Sessions',f:N},{k:'purchase_sessions',t:'Purchase Sessions',f:N},{k:'view_to_cart_pct',t:'View-to-Cart',f:P},{k:'view_to_purchase_pct',t:'View-to-Purchase',f:P}],D.brand,'view_sessions',true)},
+price:()=>{
+bars('p1',pr.map(p=>p.seg),[{n:'Views',v:pr.map(p=>p.views),c:C.navy}],{h:260});
+bars('pCart',pr.map(p=>p.seg),[{n:'Cart Events',v:pr.map(p=>p.cart),c:C.lb}],{h:260});
+bars('pPurch',pr.map(p=>p.seg),[{n:'Purchases',v:pr.map(p=>p.purchases),c:C.teal}],{h:260});
+bars('p2',pr.map(p=>p.seg),[{n:'Cart-to-Purchase',v:pr.map(p=>p.cart_to_purchase_pct),c:C.blue}],{f:x=>x.toFixed(2)+'%',h:260});
+table('pt',[{k:'seg',t:'Segment'},{k:'products',t:'Products',f:N},{k:'min_price',t:'Min Price',f:x=>x.toFixed(2)},{k:'max_price',t:'Max Price',f:x=>x.toFixed(2)},{k:'views',t:'Views',f:N},{k:'cart',t:'Cart Events',f:N},{k:'purchases',t:'Purchases',f:N},{k:'view_to_cart_pct',t:'View-to-Cart Ratio',f:P},{k:'cart_to_purchase_pct',t:'Cart-to-Purchase Ratio',f:P}],pr,'seg')}};
+const names={overview:'Executive Overview',behavior:'Customer Behavior',cart:'Cart Analysis',brand:'Brand Performance',price:'Price Analysis'};
+let cur='overview';
+function show(k){cur=k;location.hash=k;document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.k==k));$('#main').innerHTML=pages[k]();draws[k]()}
+$('#nav').innerHTML=Object.keys(names).map((k,i)=>`<button data-k="${k}">${i+1}. ${names[k]}</button>`).join('');
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>show(b.dataset.k));
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{const t=document.querySelector('.tools input'),v=t&&t.value;draws[cur]();},150)});
+show(names[location.hash.slice(1)]?location.hash.slice(1):'overview');
+</script></body></html>
