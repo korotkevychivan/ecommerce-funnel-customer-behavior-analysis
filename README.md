@@ -210,8 +210,6 @@ The dashboard is built as a standalone HTML application and includes interactive
 
 ## Repository Structure
 
-## Repository Structure
-
 ```text
 ecommerce-funnel-customer-behavior-analysis/
 │
