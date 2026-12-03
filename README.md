@@ -209,43 +209,24 @@ The dashboard is built as a standalone HTML application and includes interactive
 
 ## Repository Structure
 
+## Repository Structure
+
+```text
 ecommerce-funnel-customer-behavior-analysis/
 │
 ├── README.md
-│
 ├── sql/
-│   ├── 01_views_before_first_purchase.sql
-│   ├── 02_repeat_product_views.sql
-│   ├── 03_buyers_vs_non_buyers.sql
-│   ├── 04_user_behavior_sequences_raw.sql
-│   ├── 04_user_behavior_sequences_deduplicated.sql
-│   ├── 05_strict_funnel.sql
-│   ├── 06_new_vs_returning_funnel.sql
-│   ├── 07_cart_removal_analysis.sql
-│   ├── 08_category_and_brand_analysis.sql
-│   └── 09_price_analysis.sql
-│
+│   └── SQL files
 ├── data/
-│   ├── funnel.csv
-│   ├── new_vs_returning.csv
-│   ├── cart_analysis.csv
-│   ├── brand_analysis.csv
-│   └── price_analysis.csv
-│
+│   └── CSV files
 ├── dashboard/
 │   ├── ecommerce_dashboard_fixed.html
-│   ├── page_1.png
-│   ├── page_2.png
-│   ├── page_3.png
-│   ├── page_4.png
-│   ├── page_5(1).png
-│   └── page_5(2).png
-│
+│   └── screenshots
 └── docs/
     ├── data_dictionary.md
     ├── methodology.md
     └── key_findings.md
-
+```
 ---
 
 ## Project Documentation
